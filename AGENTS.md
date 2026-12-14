@@ -13,3 +13,8 @@
 - 객체 파일이 있는 경우: archivej 변환 모듈이 Markdown(`.md`)으로 생성하여 items 폴더로 이동한다.
 
 - Project: facwa Hugo site.
+
+## 작업 시작 규칙 (2026-12-14 woonjjang)
+
+- **최신 commit 맞추기**: 작업을 시작할 때 `git fetch origin` 후 원격 최신 상태로 맞춘다 (`git pull` — 충돌·분기 시 작업하지 말고 소유자 보고). 구버전 위에서 작업하지 않는다.
+- **최신 open 이슈 확인·보고**: 최근 열린 이슈를 확인해 보고한다 — `gh issue list -R <repo> --state open --limit 10`. 관련 이슈가 있으면 그 이슈 단위로 작업한다.
