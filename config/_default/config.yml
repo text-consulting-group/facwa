@@ -5,7 +5,8 @@ locale: ko-kr
 defaultContentLanguage: ko
 defaultContentLanguageInSubdir: false
 hasCJKLanguage: true
-paginate: 16
+pagination:
+  pagerSize: 16
 enableRobotsTXT: true
 
 languages:
