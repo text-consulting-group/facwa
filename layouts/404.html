@@ -1,4 +1,4 @@
-{{ define "title" }}404 | {{ site.Title }}{{ end }}
+{{ define "title" }}404 | {{ .Site.Title }}{{ end }}
 
 {{ define "header" }}
   {{ partial "marketing/elements/header.html" . }}
@@ -15,8 +15,4 @@
       </a>
     </div>
   </main>
-{{ end }}
-
-{{ define "footer" }}
-  {{ partial "marketing/elements/footer-wide.html" . }}
 {{ end }}
