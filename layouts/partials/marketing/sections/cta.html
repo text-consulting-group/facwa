@@ -3,7 +3,7 @@
   layout :
     - basic
 **/}}
-{{ with hugo.Data.marketing.cta }}
+{{ with site.Data.marketing.cta }}
   <section id="call-to-action" class="bg-repeat" style="background-image: url({{ .bgImage | absURL }})">
     <div class="container mx-auto flex px-5 py-24 md:flex-row flex-col items-center">
       <div class="flex flex-wrap lg:max-w-lg lg:w-full md:w-1/2 w-5/6 mb-10 md:mb-0 justify-center">

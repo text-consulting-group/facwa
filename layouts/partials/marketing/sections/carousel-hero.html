@@ -1,6 +1,6 @@
 {{/*  Carousel  */}}
 <script src="https://unpkg.com/smoothscroll-polyfill@0.4.4/dist/smoothscroll.js"></script>
-<section id="carousel" class="{{ hugo.Data.marketing.carousel.bg }} mx-auto flex items-center flex-wrap z-100">
+<section id="carousel" class="{{ site.Data.marketing.carousel.bg }} mx-auto flex items-center flex-wrap z-100">
   <div x-data="carousel" class="flex flex-col">
     <div class="flex" x-on:keydown.right="next" x-on:keydown.left="prev" tabindex="0" role="region" aria-labelledby="carousel-label">
       <button x-on:click="prev" class="text-6xl text-gray-100 absolute left-3 z-10 top-3/4 -mt-24">
@@ -8,7 +8,7 @@
         <span class="sr-only">이전 슬라이드로 이동</span>
       </button>
       <ul x-ref="slider" class="flex w-full overflow-x-scroll" tabindex="0" role="listbox" aria-labelledby="carousel-content-label">
-        {{ range hugo.Data.marketing.carousel.listItem }}
+        {{ range site.Data.marketing.carousel.listItem }}
           <li class="relative snap-star w-full shrink-0 flex flex-col items-center justify-center" role="option">
             <a href="{{ .url | absURL }}">
               <img class="mt-2 object-cover w-full" src="{{ .src | absURL }}" alt="{{ .alt }}">

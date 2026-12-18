@@ -1,5 +1,5 @@
 <!-- 2box -->
-{{- $marketing := cond (eq .Site.Language.Lang "en") hugo.Data.en.marketing hugo.Data.marketing -}}
+{{- $marketing := cond (eq .Site.Language.Lang "en") site.Data.en.marketing site.Data.marketing -}}
 <section>
 	<div class="flex flex-wrap -mb-4 md:mb-0">
 	  {{ range $marketing.twobox.firstBox }}
