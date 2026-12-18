@@ -28,3 +28,7 @@
   - 별도 preview 프로젝트 (`cf pages project create`로 신규 프로젝트명).
 - **배포 전 `<project>`·`--branch` 2회 확인** — 프로젝트명 실수의 여지가 없다는 가정을 두지 않는다.
 - 사고 이력·복구 경로 상세: [#11](https://github.com/text-consulting-group/facwa/issues/11).
+
+- **HUGO_VERSION은 `wrangler.jsonc` `vars`에 둔다** (2026-12-18): CF는 git 배포 시 배포 env를 `wrangler.jsonc`의 `vars`로 동기화한다 — API(`cf pages edit`)로만 설정한 `HUGO_VERSION`은 다음 배포 때 지워진다(실증). 현재 `vars.HUGO_VERSION = "0.172.2"` — 로컬·CF·`--panicOnWarning` 게이트를 0.172.2로 통일한다(`hugo.Data` API는 0.156+, `.Site.Data`는 0.172에서 제거됨).
+- **검증 게이트**: `hugo --minify --panicOnWarning` EXIT 0 (deprecation WARN 0건). 로컬 시스템 hugo 0.172.2와 동일.
+
