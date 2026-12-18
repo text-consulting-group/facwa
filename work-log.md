@@ -28,3 +28,10 @@
 - **배포·검증**: push → CF `67c1b7e9` **build success → deploy success**. 라이브: `/` 200 · 「홈 | 평화월딩영상아카이브」 · **`/nonexistent-xyz/` 404** (15200ba catch-all 수정 최초 반영 확인).
 - **#11 잔여 완료 조건**: preview 프로젝트 분리 규칙을 AGENTS.md `## Cloudflare 배포 규칙` 섹션에 문서화 → **3/3 충족 close**.
 - 참고: 시스템 hugo 0.172.2는 qemu 에뮬 환경에서 빌드가極히 느림(15분+) — 로컬 검증은 CF 동일 버전 0.147.7 권장. `.Params.description` 등 deprecation WARN 다수(0.169+) — `--panicOnWarning` 사용 시 패닉, 후속 정리 대상.
+
+## 2026-12-18 KST — deprecation WARN 정리 + HUGO_VERSION 정합 (0.172.2 통일)
+
+- **deprecation 정리** (`bdfcd8a`): 페이지 레벨 `.Params.description`/`.Params.Description` → `.Description` (9파일) · `.Params.date` → `.Date` (search.json — 일반 아이템 1,734건 전부 date 보유로 안전) · `resources.PostProcess` 제거 (baseof — CSS A/B 바이트 동일 확인). 17개 템플릿 `hugo.Data` 복원(0.156+ 정답 API — `.Site.Data`는 0.172에서 제거됨).
+- **HUGO_VERSION 미적용 문제 해소** (`96847c4`): CF가 git 배포 시 배포 env를 **`wrangler.jsonc`의 `vars`로 덮어써서** API(`cf pages edit`)로 설정한 `HUGO_VERSION`이 매번 지워짐 → 기본 0.147.7로 빌드돼 `hugo.Data` 오류(진단: preview 브랜치 + 빌드 로그 캡처 래퍼로 원격 로그 확보). `wrangler.jsonc` `vars.HUGO_VERSION = "0.172.2"` 추가로 해결.
+- **검증**: 게이트 `hugo --minify --panicOnWarning` **EXIT 0** (WARN 0) · CF 프로덕션 `fe24abf9` **deploy success (Hugo 0.172.2)** · facwa.kr 200 · 「홈 | 평화월딩영상아카이브」 · 음수경로 404 · generator=Hugo 0.172.2.
+- **AGENTS 갱신**: Cloudflare 배포 규칙에 "HUGO_VERSION은 wrangler.jsonc vars에" 항목 추가. 진단용 debug-build-log 브랜치·빌드 래퍼는 전건 제거.
