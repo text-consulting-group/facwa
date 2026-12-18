@@ -80,7 +80,7 @@
                 <a href="{{ .RelPermalink }}">{{ .Title }}</a>
               </h2>
               <p class="facwa-venue-card__summary">
-                {{ with .Params.description }}{{ . }}{{ else }}{{ T "items_empty_summary" }}{{ end }}
+                {{ with .Description }}{{ . }}{{ else }}{{ T "items_empty_summary" }}{{ end }}
               </p>
               <div class="facwa-venue-card__footer">
                 <span>{{ with .Params.local_identifier }}{{ . }}{{ else }}{{ with .File }}{{ .BaseFileName }}{{ end }}{{ end }}</span>

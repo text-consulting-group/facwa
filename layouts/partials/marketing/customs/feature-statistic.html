@@ -1,4 +1,4 @@
-{{- $marketing := cond (eq .Site.Language.Lang "en") site.Data.en.marketing site.Data.marketing -}}
+{{- $marketing := cond (eq .Site.Language.Lang "en") hugo.Data.en.marketing hugo.Data.marketing -}}
 <section class="text-gray-500 bg-gray-100 dark:text-gray-400 dark:bg-gray-900 body-font">
     <div class="container px-5 py-24 mx-auto flex flex-wrap">
       <div class="flex flex-wrap -mx-4 mt-auto mb-auto lg:w-1/2 sm:w-2/3 content-start sm:pr-10">

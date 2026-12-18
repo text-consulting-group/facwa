@@ -17,7 +17,7 @@
     {{- partial "google-fonts" .Site.Params -}}
     {{- block "headCss" . }}{{ end -}}
     {{ $styles := resources.Get "style.css" | css.PostCSS (dict "inlineImports" true) }}
-    {{ $styles = $styles | resources.ExecuteAsTemplate "assets/style.css" . | minify | resources.PostProcess }}
+    {{ $styles = $styles | resources.ExecuteAsTemplate "assets/style.css" . | minify }}
     <link href="{{ $styles.RelPermalink }}" rel="stylesheet" />
     {{- $js := resources.Get "index.js" | js.Build (dict "targetPath" "assets/index.js") -}}
     {{- if hugo.IsProduction }}{{ $js = $js | minify }}{{ end -}}

@@ -3,7 +3,7 @@
   layout :
     - 1-column
 **/}}
-{{- $marketing := cond (eq .Site.Language.Lang "en") site.Data.en.marketing site.Data.marketing -}}
+{{- $marketing := cond (eq .Site.Language.Lang "en") hugo.Data.en.marketing hugo.Data.marketing -}}
 <section id="faqs" class="mx-auto px-5 py-24 sm:px-8 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
   <div class="flex flex-col text-center w-full mb-20 px-8 md:px-36 sm:px-8">
     <h2 class="text-xs text-blue-600 dark:text-blue-500 tracking-widest font-medium title-font mb-1">Category</h2>

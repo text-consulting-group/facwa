@@ -8,7 +8,7 @@
   <div class="container px-5 py-24 mx-auto">
     <div class="flex flex-col text-center w-full">
       <h1 class="sm:text-3xl text-4xl font-medium title-font mb-4 text-gray-900 dark:text-gray-100">{{ .Title }}</h1>
-      <p class="lg:w-2/3 mx-auto leading-relaxed text-base">{{ .Params.Description }}</p>
+      <p class="lg:w-2/3 mx-auto leading-relaxed text-base">{{ .Description }}</p>
     </div>
   </div>
 </section>
@@ -29,8 +29,8 @@
                 </svg>
               </div>
               <h1 class="title-font text-xl font-medium text-gray-900 dark:text-gray-100 mb-3">{{ .Title }}</h1>
-              {{ if .Params.Description }}
-                <p class="text-sm leading-relaxed">{{ .Params.Description }}</p>
+              {{ if .Description }}
+                <p class="text-sm leading-relaxed">{{ .Description }}</p>
               {{ else }}  
                 <p class="leading-relaxed text-blue-600 dark:text-blue-500">{{ if $isEnglish }}{{ printf "%d items" $count }} &#xb7; <a class="text-blue-600 dark:text-blue-500 underline" href="{{ .Permalink }}">View more</a>{{ else }}{{ printf "%d" $count }}개의 아이템 &#xb7; <a class="text-blue-600 dark:text-blue-500 underline" href="{{ .Permalink }}">더 보기</a>{{ end }}</p>
               {{ end }} 

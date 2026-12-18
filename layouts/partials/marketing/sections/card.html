@@ -5,16 +5,16 @@
     - 3-column
     - 4-column
 **/}} 
-{{ if eq site.Data.marketing.card.layout "1-column" }}
-  <section id="card" class="py-24 {{ site.Data.marketing.card.bg }}">
-    <div class="flex flex-col text-center {{ site.Data.marketing.card.bg }} w-full mt-4 mb-4 px-8 sm:px-8">
-      <h2 class="text-xs text-blue-600 dark:text-blue-500 tracking-widest font-medium title-font mb-3">{{ site.Data.marketing.card.category }}</h2>
-      <h1 class="text-3xl md:text-4xl font-bold font-heading mb-3">{{ site.Data.marketing.card.title }}</h1>
-      <p class="lg:w-2/3 mx-auto leading-relaxed text-md">{{ site.Data.marketing.card.content }}</p>
+{{ if eq hugo.Data.marketing.card.layout "1-column" }}
+  <section id="card" class="py-24 {{ hugo.Data.marketing.card.bg }}">
+    <div class="flex flex-col text-center {{ hugo.Data.marketing.card.bg }} w-full mt-4 mb-4 px-8 sm:px-8">
+      <h2 class="text-xs text-blue-600 dark:text-blue-500 tracking-widest font-medium title-font mb-3">{{ hugo.Data.marketing.card.category }}</h2>
+      <h1 class="text-3xl md:text-4xl font-bold font-heading mb-3">{{ hugo.Data.marketing.card.title }}</h1>
+      <p class="lg:w-2/3 mx-auto leading-relaxed text-md">{{ hugo.Data.marketing.card.content }}</p>
     </div>
     <div class="flex flex-wrap px-4 py-8">
       <div class="flex-col">
-        {{ range site.Data.marketing.card.listItem }}
+        {{ range hugo.Data.marketing.card.listItem }}
         <div class="flex flex-wrap mx-auto mb-8">
           <div class="flex-col w-full md:w-1/2 h-52 px-4 py-4">
             <img class="object-cover object-top w-full h-52" src="{{ .image | absURL }}" alt="{{.title}}_cover_image">
@@ -37,16 +37,16 @@
       </div>
     </div>
   </section>
-{{ else if eq site.Data.marketing.card.layout "3-column" }}
-  <section id="card" class="{{ site.Data.marketing.card.bg }}">
+{{ else if eq hugo.Data.marketing.card.layout "3-column" }}
+  <section id="card" class="{{ hugo.Data.marketing.card.bg }}">
     <div class="container px-5 py-16 mx-auto">
       <div class="flex flex-wrap -m-4">
         <div class="flex flex-col text-center w-full mb-20">
-          <h2 class="text-xs text-blue-500 tracking-widest font-medium title-font mb-1">{{ site.Data.marketing.card.category }}</h2>
-          <h1 class="sm:text-3xl text-2xl font-medium title-font mb-4 text-gray-900">{{ site.Data.marketing.card.title }}</h1>
-          <p class="lg:w-2/3 mx-auto leading-relaxed text-base">{{ site.Data.marketing.card.content }}</p>
+          <h2 class="text-xs text-blue-500 tracking-widest font-medium title-font mb-1">{{ hugo.Data.marketing.card.category }}</h2>
+          <h1 class="sm:text-3xl text-2xl font-medium title-font mb-4 text-gray-900">{{ hugo.Data.marketing.card.title }}</h1>
+          <p class="lg:w-2/3 mx-auto leading-relaxed text-base">{{ hugo.Data.marketing.card.content }}</p>
         </div>
-        {{ range site.Data.marketing.card.listItem }}
+        {{ range hugo.Data.marketing.card.listItem }}
         <div class="p-4 md:w-1/3">
           <div class="h-full border-2 border-gray-200 border-opacity-60 rounded-lg overflow-hidden">
             <img class="lg:h-96 md:h-36 w-full object-cover object-center" src="{{.image}}" alt="{{.title}}_cover_image">
@@ -75,7 +75,7 @@
       </div>
     </div>
   </section>
-{{ else if eq site.Data.marketing.card.layout "4-column" }}
+{{ else if eq hugo.Data.marketing.card.layout "4-column" }}
   <style>
       .work-sans {
           font-family: 'Work Sans', sans-serif;
@@ -90,9 +90,9 @@
           transform: scale(1.02);
       }
   </style>
-  <section id="card" class="{{ site.Data.marketing.card.bg }}">
+  <section id="card" class="{{ hugo.Data.marketing.card.bg }}">
     <div class="container mx-auto flex items-center flex-wrap py-16">
-      {{ range site.Data.marketing.card.listItem }}
+      {{ range hugo.Data.marketing.card.listItem }}
       <div class="w-full md:w-1/3 xl:w-1/4 p-6 flex flex-col">
         <a href="{{ .url }}" target="_blank">
           <img class="hover:grow hover:shadow-lg" src="{{.image}}" alt="{{.title}}_cover_image">

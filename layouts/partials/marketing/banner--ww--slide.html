@@ -1,4 +1,4 @@
-{{- $marketing := cond (eq .Site.Language.Lang "en") site.Data.en.marketing site.Data.marketing -}}
+{{- $marketing := cond (eq .Site.Language.Lang "en") hugo.Data.en.marketing hugo.Data.marketing -}}
 {{- $slides := $marketing.carousel.listItem | default slice -}}
 {{- if gt (len $slides) 0 -}}
 <section

@@ -14,6 +14,6 @@
         {{- $components = index $media "components" -}}
       {{- end -}}
     {{- end -}}
-    {{- $.Scratch.Add "index" (dict "title" .Title "description" .Params.description "components" $components "thumbnail" $thumbnail "tags" .Params.tags "subjects" .Params.subjects "creators" .Params.creators "venues" .Params.venues "sources" .Params.sources "media_type" $mediaType "date" .Params.date "level__rg" .Params.level__rg "level__series" .Params.level__series "contents" $contents "permalink" .Permalink) -}}
+    {{- $.Scratch.Add "index" (dict "title" .Title "description" .Description "components" $components "thumbnail" $thumbnail "tags" .Params.tags "subjects" .Params.subjects "creators" .Params.creators "venues" .Params.venues "sources" .Params.sources "media_type" $mediaType "date" .Date "level__rg" .Params.level__rg "level__series" .Params.level__series "contents" $contents "permalink" .Permalink) -}}
 {{- end -}}
 {{- $.Scratch.Get "index" | jsonify -}}
