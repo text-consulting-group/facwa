@@ -14,3 +14,10 @@
 ## 2026-11-30 KST — GSC 알림 점검: 색인 중단 사유 (archivej #40)
 
 - 소유자 알림("New reasons prevent pages from being indexed") 확인 — robots.txt(Googlebot 미차단·AI 크롤러만 차단)·페이지(200·index,follow)·sitemap(ko 1,128/en 1)·키워드 유입(11/21~11/28) 모두 정상, 부분 제외. 제외 사유 확정은 GSC UI Pages 리포트만 가능(API 미제공). 개선 제안은 #40 코멘트.
+
+## 2026-12-17 KST — preview 프로젝트 분리 규칙 문서화 (facwa #11)
+
+- facwa #11 잔여 완료 조건("preview 프로젝트 분리 규칙 문서화") 처리 — `AGENTS.md`에 **Cloudflare 배포 규칙** 섹션 신설.
+- 문서화 내용: ①`cf` CLI 단일 경로·`CLOUDFLARE_API_TOKEN` 인증(archivej #74) ②프로덕션 = git 연동 프로젝트 `facwa` / branch `main` 자동 빌드 ③스모크·검증 배포 production 금지 — preview 브랜치 또는 별도 preview 프로젝트만 사용 ④배포 전 project·branch 2회 확인.
+- 라이브 재검증: `https://facwa.kr/` → 200 · 328,260B · 「홈 | 평화월딩영상아카이브」 정상 (2026-12-17).
+- 2026-12-15 스모크 교체 사고의 복구·이력 기록은 앞선 체크리스트에서 완료된 상태(본 이슈 2/3).
