@@ -21,3 +21,10 @@
 - 문서화 내용: ①`cf` CLI 단일 경로·`CLOUDFLARE_API_TOKEN` 인증(archivej #74) ②프로덕션 = git 연동 프로젝트 `facwa` / branch `main` 자동 빌드 ③스모크·검증 배포 production 금지 — preview 브랜치 또는 별도 preview 프로젝트만 사용 ④배포 전 project·branch 2회 확인.
 - 라이브 재검증: `https://facwa.kr/` → 200 · 328,260B · 「홈 | 평화월딩영상아카이브」 정상 (2026-12-17).
 - 2026-12-15 스모크 교체 사고의 복구·이력 기록은 앞선 체크리스트에서 완료된 상태(본 이슈 2/3).
+
+## 2026-12-18 KST — Pages git 빌드 4연속 실패 수정 + #11 close
+
+- **빌드 실패 재현·수정**: CF git 빌드 4건 전부 failure(12-17) → Hugo 0.147.7 로컬 재현으로 원인 확인 — `layouts/partials/marketing/**` 17개 템플릿의 `hugo.Data`가 0.147.7에서 `can't evaluate field Data` 오류 → **`site.Data`로 일괄 교체** (40 occurrence). `hugo --minify` EXIT 0 (2,886파일).
+- **배포·검증**: push → CF `67c1b7e9` **build success → deploy success**. 라이브: `/` 200 · 「홈 | 평화월딩영상아카이브」 · **`/nonexistent-xyz/` 404** (15200ba catch-all 수정 최초 반영 확인).
+- **#11 잔여 완료 조건**: preview 프로젝트 분리 규칙을 AGENTS.md `## Cloudflare 배포 규칙` 섹션에 문서화 → **3/3 충족 close**.
+- 참고: 시스템 hugo 0.172.2는 qemu 에뮬 환경에서 빌드가極히 느림(15분+) — 로컬 검증은 CF 동일 버전 0.147.7 권장. `.Params.description` 등 deprecation WARN 다수(0.169+) — `--panicOnWarning` 사용 시 패닉, 후속 정리 대상.
