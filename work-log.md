@@ -1,3 +1,8 @@
+## 2026-12-21 12:42 KST — GSC 별칭 4건 HTTP 404 해소: disableAliases + _redirects 301 전환 (facwa #12)
+
+- **원인 해소**: `R1 한국전쟁`~`R4 빅 픽쳐` `_index.en.md`의 `aliases:` 4건(`/en/items/r1-한국전쟁/`, `r2-dmz판문점`, `r3-일본군위안부`, `r4-빅-픽쳐`)이 라이브 HTTP 404 및 GSC 중복/미색인 상태였던 것을 해소하기 위해 `config/_default/config.yml`에 `disableAliases: true` 추가 및 `static/_redirects`에 4건 HTTP 301 영구 리다이렉트 규칙 등록.
+- **검증**: 클린 `hugo --minify --panicOnWarning` EXIT 0 (KO 1375 / EN 1363) · 4건 구 alias HTML 스텁 부재 및 `_redirects` 301 규칙 4건 출력 확인.
+
 ## 2026-11-30 KST — GSC Pages 사례 4종 확인 (archivej #40)
 
 - 소유자 전달 사례(페이지네이션 중복 / Duplicate without user-selected canonical / Page with redirect / 403 차단) 실측: 공통 원인 = HTML canonical·hreflang 부재 + URL 형태 혼재(숫자형 867·슬러그 14·페이지네이션) + 일시 403(현재 미재현). 개선 제안은 #40 코멘트 — 수정 없음(확인 범위).

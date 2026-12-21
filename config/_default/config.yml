@@ -8,6 +8,7 @@ hasCJKLanguage: true
 pagination:
   pagerSize: 16
 enableRobotsTXT: true
+disableAliases: true
 
 languages:
   ko:
