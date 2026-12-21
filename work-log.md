@@ -1,3 +1,8 @@
+## 2026-12-21 13:05 KST — https://facwa.kr/library/ (ko/en partial factory 데모 페이지) 제거 (facwa #13)
+
+- **삭제·배포**: Partial Factory 데모 잔여 페이지인 `content/library.md`·`content/library.en.md` 제거([facwa #13](https://github.com/text-consulting-group/facwa/issues/13), [PR #14](https://github.com/text-consulting-group/facwa/pull/14) 병합, Pages 배포 `eab3bc82` `success`).
+- **검증**: 클린 `hugo --minify --panicOnWarning` EXIT 0 (KO 1374 / EN 1362), 빌드 산출물·라이브 `sitemap.xml` `/library/` 제외, 신규 배포 URL 및 `facwa.kr/en/library/` HTTP 404(엣지 전파 중 `facwa.kr/library/` `x-robots-tag: noindex` 전환) 확인, GSC `sitemap.xml` 재제출 후 `#13` close.
+
 ## 2026-12-21 12:42 KST — GSC 별칭 4건 HTTP 404 해소: disableAliases + _redirects 301 전환 (facwa #12)
 
 - **원인 해소**: `R1 한국전쟁`~`R4 빅 픽쳐` `_index.en.md`의 `aliases:` 4건(`/en/items/r1-한국전쟁/`, `r2-dmz판문점`, `r3-일본군위안부`, `r4-빅-픽쳐`)이 라이브 HTTP 404 및 GSC 중복/미색인 상태였던 것을 해소하기 위해 `config/_default/config.yml`에 `disableAliases: true` 추가 및 `static/_redirects`에 4건 HTTP 301 영구 리다이렉트 규칙 등록.
