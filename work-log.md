@@ -1,3 +1,12 @@
+## 2026-12-22 KST — agent-readiness: isitagentready 스캔 8항목 pass (facwa #15)
+
+- **표준 적용**: plans `2026-12-22-agent-readiness.md` — `layouts/robots.txt` 20그룹( Content-Signal yes×3 + AI 19종, 기존 전건 Allow 정책 유지) · `static/_headers` Link 4종 · `api-catalog`(linkset, anchor=/api/inquiry) · `auth.md` 익명 경로 · PRM(`authorization_servers: []`) · Markdown(config+layouts+`functions/_middleware.js`, 산출 2,246개).
+- **빌드 참고**: 이 VM의 hugo는 qemu 에뮬레이션 → 1,840 md × 2포맷 빌드에 **738초** 소요(정상 완료·error 0). GOMAXPROCS=3으로 OOM 회피.
+- **배포·스캔**: PR #16 병합 `4cd13fa` → Pages deploy success → **isitagentready 8/8 pass** (robotsTxtAiRules·contentSignals·markdownNegotiation·sitemap·linkHeaders·apiCatalog·authMd·oauthProtectedResource).
+- **관찰**: facwa.kr 존 레벨에서 별도 robots.txt(57그룹+content-signals 고지문, 저장소 출처 없음) 서빙 — ai-train=no 표기가 공개 아카이브 정책과 불일치. 스캔은 pass, 차단 아님 — 필요 시 별건 추적.
+- 롤아웃: livinglab-smu ✅ → **facwa ✅** → jydh → 도시별.
+
+---
 ## 2026-12-21 13:05 KST — https://facwa.kr/library/ (ko/en partial factory 데모 페이지) 제거 (facwa #13)
 
 - **삭제·배포**: Partial Factory 데모 잔여 페이지인 `content/library.md`·`content/library.en.md` 제거([facwa #13](https://github.com/text-consulting-group/facwa/issues/13), [PR #14](https://github.com/text-consulting-group/facwa/pull/14) 병합, Pages 배포 `eab3bc82` `success`).
