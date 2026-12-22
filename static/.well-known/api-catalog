@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://facwa.kr/api/inquiry",
+      "service-desc": [
+        {
+          "href": "https://facwa.kr/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://facwa.kr/llms.txt",
+          "type": "text/plain"
+        }
+      ]
+    }
+  ]
+}
