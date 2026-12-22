@@ -1,0 +1,7 @@
+{
+  "resource": "https://facwa.kr",
+  "resource_name": "평화월딩영상아카이브 FACWA archive (no authentication required)",
+  "authorization_servers": [],
+  "scopes_supported": [],
+  "bearer_methods_supported": []
+}

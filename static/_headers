@@ -1,0 +1,5 @@
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="service-desc", </llms.txt>; rel="service-doc", </about/>; rel="describedby"
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json

@@ -49,3 +49,18 @@ taxonomies:
   venue: venues
   source: sources
   category: categories
+
+# Markdown for Agents — Accept: text/markdown 콘텐츠 협상 (agent-readiness §5)
+outputFormats:
+  MARKDOWN:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home: [HTML, MARKDOWN]
+  page: [HTML, MARKDOWN]
+  section: [HTML, MARKDOWN]
+  taxonomy: [HTML, MARKDOWN]
+  term: [HTML, MARKDOWN]
