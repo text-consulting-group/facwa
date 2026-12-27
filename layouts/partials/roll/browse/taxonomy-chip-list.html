@@ -1,7 +1,13 @@
 {{- $taxonomy := .taxonomy -}}
 {{- $label := .label -}}
 {{- $page := .page -}}
-{{- $terms := $page.GetTerms $taxonomy -}}
+{{- $placeholderTerms := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" "Unknown" "unknown" "Not applicable" "Not applicable." -}}
+{{- $terms := slice -}}
+{{- range $page.GetTerms $taxonomy -}}
+  {{- if not (in $placeholderTerms (strings.TrimSpace .LinkTitle)) -}}
+    {{- $terms = $terms | append . -}}
+  {{- end -}}
+{{- end -}}
 {{- if $terms }}
   <div>
     <p class="text-slate-500">{{ $label }}</p>

@@ -7,7 +7,7 @@
     {{- $pageDescription := partial "seo/page-description.html" . -}}
     {{- $shotlistRaw := strings.TrimSpace (plainify (default "" (.Params.shotlist | default ""))) -}}
     {{- $bodyRaw := strings.TrimSpace .Plain -}}
-    {{- $placeholders := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" -}}
+    {{- $placeholders := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" "Not applicable" "Not applicable." -}}
     {{- $shotlist := "" -}}
     {{- $body := "" -}}
     {{- if and $shotlistRaw (not (in $placeholders $shotlistRaw)) -}}{{- $shotlist = $shotlistRaw -}}{{- end -}}

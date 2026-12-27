@@ -6,7 +6,7 @@ defaultContentLanguage: ko
 defaultContentLanguageInSubdir: false
 hasCJKLanguage: true
 pagination:
-  pagerSize: 16
+  pagerSize: 20
 enableRobotsTXT: true
 disableAliases: true
 

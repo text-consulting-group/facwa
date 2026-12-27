@@ -1,5 +1,12 @@
-<link rel="canonical" href="{{ .Permalink }}" />
+{{- $canonical := .Permalink -}}
+{{- if in (slice "home" "section" "taxonomy" "term") .Kind -}}
+  {{- $p := .Paginator -}}
+  {{- if gt $p.PageNumber 1 -}}
+    {{- $canonical = $p.URL | absURL -}}
+  {{- end -}}
+{{- end -}}
+<link rel="canonical" href="{{ $canonical }}" />
 {{- range .AllTranslations }}
   <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
-{{- end }}
+{{- end -}}
 <link rel="alternate" hreflang="x-default" href="{{ "/" | absURL }}" />

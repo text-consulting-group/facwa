@@ -1,5 +1,5 @@
 {{ $childpages := union .Sections .Pages }}
-{{ $paginator := .Paginate $childpages 20 }}
+{{ $paginator := .Paginate $childpages }}
 {{ $isEnglish := eq .Site.Language.Lang "en" }}
 
 <div class="overflow-hidden rounded-[8px] border border-[#eeeff2] bg-white">

@@ -24,7 +24,15 @@
 {{- with .Lastmod }}
 <meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
 {{- end }}
-{{- range first 5 (.Params.tags | default slice) }}
+{{- $tagPlaceholders := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" "Unknown" "unknown" "Not applicable" "Not applicable." -}}
+{{- $tags := slice -}}
+{{- range (.Params.tags | default slice) -}}
+  {{- $v := strings.TrimSpace (printf "%v" .) -}}
+  {{- if and $v (not (in $tagPlaceholders $v)) -}}
+    {{- $tags = $tags | append $v -}}
+  {{- end -}}
+{{- end -}}
+{{- range first 5 $tags }}
 <meta property="article:tag" content="{{ . }}">
 {{- end }}
 {{- end }}

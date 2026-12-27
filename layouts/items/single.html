@@ -6,7 +6,7 @@
   {{ $isEnglish := eq .Site.Language.Lang "en" }}
   {{ $title := .Title }}
   {{ $description := partial "seo/page-description.html" . }}
-  {{ $descriptionPlaceholders := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" }}
+  {{ $descriptionPlaceholders := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" "Not applicable" "Not applicable." }}
   {{ $descriptionStatus := strings.TrimSpace (replace (default "" .Params.description_status) "\u00a0" " ") }}
   {{ $level := .Params.level_of_description | default .Params.Level_of_description }}
   {{ $mediaType := .Params.media_type | default .Params.Media_type }}

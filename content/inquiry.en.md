@@ -2,7 +2,7 @@
 title: Request an Archive Project
 description: Submit files and basic information for building a digital archive collection.
 layout: inquiry
-url: /inquiry/
+url: /en/inquiry/
 sitemap:
   priority: 0.3
 ---

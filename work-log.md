@@ -1,3 +1,12 @@
+## 2026-12-27 22:40 KST — 타임아웃 잔여 3종 수정·배포 (facwa #10 · plans #350,#351,#357,#358,#359)
+
+- **접수**: plans bug 이슈 5건(이메일 접수 failed/timeout 자동 등록) 일괄 검증·해소 요청. 타임아웃 3건의 미완 항목을 이어서 처리.
+- **#357 `/inquiry/` ko·en 충돌 해소**: `content/inquiry.en.md`의 `url: /inquiry/`가 ko와 동일 경로를 덮어써 `/en/inquiry/` 404·양쪽 sitemap 중복 등록이 발생 → en을 `url: /en/inquiry/`로 수정, `layouts/_default/inquiry.html` 내비 링크를 `relLangURL`·`.RelPermalink`로 언어 대응.
+- **#358 pagination canonical 해소**: `page/2+` 110~441건의 canonical이 부모를 가리킴 → `seo/hreflang.html`에서 list 계열 `.Paginator.PageNumber > 1` 시 셀프 canonical 출력. 페이지 크기 일관화(`config.yml` `pagerSize: 20`, `item-list-sections.html`의 하드코딩 `20` 제거)로 head·body Paginator 충돌 방지.
+- **#359 플레이스홀더 잔재 반영**: OG `article:tag` 플레이스홀더 필터, 태그 칩·용어 인덱스 플레이스홀더 제외, 플레이스홀더 용어 페이지(`unknown`/`해당없음` 5 taxonomy) `sitemap.disable` + term `noindex`, ROTC 2건 `description_status` 보강 — 타임아웃 세션 미커밋분을 검증 후 커밋.
+- **검증**: `PATH="$PWD/node_modules/.bin:$PATH" hugo --minify --panicOnWarning` **EXIT 0** (WARN 0) · 빌드 산출 `/inquiry/`·`/en/inquiry/` 분리·sitemap 각각 등록 · `page/2+` 셀프 canonical 441/441(오류 0) · placeholder `article:tag` 0건 · placeholder 용어 페이지 noindex·sitemap 제외.
+
+---
 ## 2026-12-27 KST — GSC 색인 개선 4종 후속 점검·보완 (facwa #10, req-20261227-163353-c8be27)
 
 - **접수**: 소유자 메일로 archivej-vm에서 #10 잔여 항목 후속 점검·처리 지시.

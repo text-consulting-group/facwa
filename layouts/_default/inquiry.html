@@ -3,8 +3,8 @@
 <header class="facwa-inquiry-header">
   {{ partial "marketing/elements/site-logo.html" . }}
   <nav class="facwa-inquiry-nav" aria-label="inquiry navigation">
-    <a href="/">{{ if $isEnglish }}Home{{ else }}홈{{ end }}</a>
-    <a class="is-active" href="/inquiry/">{{ if $isEnglish }}Submit Request{{ else }}제품신청{{ end }}</a>
+    <a href="{{ "/" | relLangURL }}">{{ if $isEnglish }}Home{{ else }}홈{{ end }}</a>
+    <a class="is-active" href="{{ .RelPermalink }}">{{ if $isEnglish }}Submit Request{{ else }}제품신청{{ end }}</a>
   </nav>
   <a class="facwa-inquiry-github" href="{{ .Site.Params.footer.github | default "https://github.com/team-durumi" }}">GITHUB</a>
 </header>

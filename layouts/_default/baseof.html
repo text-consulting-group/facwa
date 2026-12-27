@@ -8,7 +8,9 @@
     {{- $pageDescription := partial "seo/page-description.html" . -}}
     <meta name="description" content="{{ $pageDescription }}" />
     {{ hugo.Generator }}
-    {{- if hugo.IsProduction }}<meta name="robots" content="index, follow" />{{ else }}<meta name="robots" content="noindex, nofollow" />{{ end -}}
+    {{- $placeholderTerms := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" "Unknown" "unknown" "Not applicable" "Not applicable." -}}
+    {{- $isPlaceholderTerm := and (eq .Kind "term") (in $placeholderTerms (strings.TrimSpace (printf "%v" (.Data.Term | default "")))) -}}
+    {{- if $isPlaceholderTerm }}<meta name="robots" content="noindex, nofollow" />{{ else if hugo.IsProduction }}<meta name="robots" content="index, follow" />{{ else }}<meta name="robots" content="noindex, nofollow" />{{ end -}}
     {{- template "_internal/google_analytics.html" . -}}
     {{- partial "seo/opengraph.html" . -}}
     {{- partial "seo/twitter-cards.html" . -}}

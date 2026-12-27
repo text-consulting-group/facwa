@@ -3,6 +3,7 @@
 {{ end }}
 {{ define "main" }}
   {{ $isVenues := eq .Data.Plural "venues" }}
+  {{ $placeholderTerms := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" "Unknown" "unknown" "Not applicable" "Not applicable." }}
   {{ $venuePoints := slice }}
   {{ if $isVenues }}
     {{ range .Data.Terms.Alphabetical }}
@@ -56,12 +57,14 @@
           {{ $type := .Type }}
           {{ range .Data.Terms.Alphabetical }}
             {{ $name := .Name }}
+            {{ if not (in $placeholderTerms (strings.TrimSpace $name)) }}
             {{ $count := .Count }}
             {{ with $.Site.GetPage (printf "/%s/%s" $type $name) }}
               <a class="facwa-pill facwa-pill--term" href="{{ .RelPermalink }}">
                 <span>{{ .Title }}</span>
                 <span class="facwa-pill__count">{{ printf (T "taxonomy_count_template") $count }}</span>
               </a>
+            {{ end }}
             {{ end }}
           {{ end }}
         </div>
@@ -70,6 +73,7 @@
           {{ $type := .Type }}
           {{ range .Data.Terms.Alphabetical }}
             {{ $name := .Name }}
+            {{ if not (in $placeholderTerms (strings.TrimSpace $name)) }}
             {{ $count := .Count }}
             {{ $pages := .Pages }}
             {{ $thumb := "" }}
@@ -104,6 +108,7 @@
                   <span class="facwa-term-card__count">{{ printf (T "taxonomy_count_template") $count }}</span>
                 </div>
               </a>
+            {{ end }}
             {{ end }}
           {{ end }}
         </div>
