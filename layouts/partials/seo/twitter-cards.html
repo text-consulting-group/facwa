@@ -1,0 +1,12 @@
+{{- $desc := partial "seo/page-description.html" . -}}
+{{- $title := .Title | default .Site.Title -}}
+{{- $image := "" -}}
+{{- with .Params.image -}}{{- $image = . | absURL -}}{{- end -}}
+{{- if not $image -}}{{- with .Site.Params.images -}}{{- $image = index . 0 | absURL -}}{{- end -}}{{- end -}}
+{{- if not $image -}}{{- $image = "img/site-feature-image.png" | absURL -}}{{- end -}}
+<meta name="twitter:card" content="summary_large_image">
+{{- with $image }}
+<meta name="twitter:image" content="{{ . }}">
+{{- end }}
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">

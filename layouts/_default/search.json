@@ -4,7 +4,15 @@
     {{- $components := .Params.components | default .Params.Components -}}
     {{- $mediaType := .Params.media_type | default .Params.Media_type -}}
     {{- $thumbnail := "" -}}
-    {{- $contents := .Plain -}}
+    {{- $pageDescription := partial "seo/page-description.html" . -}}
+    {{- $shotlistRaw := strings.TrimSpace (plainify (default "" (.Params.shotlist | default ""))) -}}
+    {{- $bodyRaw := strings.TrimSpace .Plain -}}
+    {{- $placeholders := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" -}}
+    {{- $shotlist := "" -}}
+    {{- $body := "" -}}
+    {{- if and $shotlistRaw (not (in $placeholders $shotlistRaw)) -}}{{- $shotlist = $shotlistRaw -}}{{- end -}}
+    {{- if and $bodyRaw (not (in $placeholders $bodyRaw)) -}}{{- $body = $bodyRaw -}}{{- end -}}
+    {{- $contents := strings.TrimSpace (printf "%s\n%s" $body $shotlist) -}}
     {{- if $media -}}
       {{- with index $media "thumbnail" }}{{- $thumbnail = . -}}{{- end -}}
       {{- if and (not $mediaType) (index $media "type") -}}
@@ -14,6 +22,6 @@
         {{- $components = index $media "components" -}}
       {{- end -}}
     {{- end -}}
-    {{- $.Scratch.Add "index" (dict "title" .Title "description" .Description "components" $components "thumbnail" $thumbnail "tags" .Params.tags "subjects" .Params.subjects "creators" .Params.creators "venues" .Params.venues "sources" .Params.sources "media_type" $mediaType "date" .Date "level__rg" .Params.level__rg "level__series" .Params.level__series "contents" $contents "permalink" .Permalink) -}}
+    {{- $.Scratch.Add "index" (dict "title" .Title "description" $pageDescription "components" $components "thumbnail" $thumbnail "tags" .Params.tags "subjects" .Params.subjects "creators" .Params.creators "venues" .Params.venues "sources" .Params.sources "media_type" $mediaType "date" .Date "level__rg" .Params.level__rg "level__series" .Params.level__series "contents" $contents "permalink" .Permalink) -}}
 {{- end -}}
 {{- $.Scratch.Get "index" | jsonify -}}

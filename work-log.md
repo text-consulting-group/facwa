@@ -1,3 +1,14 @@
+## 2026-12-27 KST — GSC 색인 개선 4종 점검·적용 (facwa #10, req-20261227-151641-16530a)
+
+- **접수**: 소유자 메일로 archivej-vm에서 #10 처리 지시. 과거 코멘트(12-22)의 "local 전용" 지정은 본 메일로 대체됨.
+- **③ 콘텐츠 보강(적용)**: 아이템 `description`(숏리스트·Shot list·해당없음 플레이스홀더) 대신 **`description_status`(아카이브 요약, 1,625건 실질 텍스트)** 를 메타·OG·Twitter·검색·Markdown 설명과 페이지 본문에 노출하도록 템플릿 수정. shotlist는 검색 `contents`에 포함. 신규: `layouts/partials/seo/page-description.html`·`opengraph.html`·`twitter-cards.html`, 수정: `baseof.html`·`items/single.html`·`search.json`·`single.md`·`index.md`.
+- **검증**: `hugo --minify --panicOnWarning` EXIT 0 (KO 2258 / EN 2246) · `/items/157/` 메타 `description_status` 본문 출력(기존 `숏리스트` 제거) · `search/index.json` 설명 플레이스홀더 ko/en 각 0건 · `/items/887/`·`/en/items/157/` canonical·hreflang 정상 유지.
+- **① URL 통일(판단: 현행 유지)**: 아이템 867건 전부 숫자 slug(`/items/{id}/`) 단일 형태 — 이중 URL 없음, GSC 표본 `/items/157/`·`/en/items/157/` PASS. 슬러그 전환 시 867×2 301 매핑·색인 리스크가 커 **별도 결정 전까지 숫자 ID 유지**로 기록.
+- **② WAF Googlebot 예외(소유자 조치)**: 이 VM에 `CLOUDFLARE_API_TOKEN` 없음(`cf auth whoami` 미인증). Free 플랜 WAF Skip 룰 불가 → `fight_mode`·`browser_check`·`is_robots_txt_managed` 대시보드 조정 여부는 소유자 판단.
+- **④ en canonical(완료 재확인)**: `/`·`/en/` canonical + hreflang(ko/en/x-default) 라이브·빌드 산출물 모두 정상.
+- **미해결(이슈 open 유지)**: GSC Pages 리포트 제외 사유 확인(소유자 UI 전용) · 적용 후 재색인 상태 확인(배포 후 1~2주) · 잔여 얇은 페이지(shotlist 부재 등 700여 건) 원천 보강은 archivej 파이프라인/소유자 범위 결정 필요.
+
+---
 ## 2026-12-22 KST — agent-readiness: isitagentready 스캔 8항목 pass (facwa #15)
 
 - **표준 적용**: plans `2026-12-22-agent-readiness.md` — `layouts/robots.txt` 20그룹( Content-Signal yes×3 + AI 19종, 기존 전건 Allow 정책 유지) · `static/_headers` Link 4종 · `api-catalog`(linkset, anchor=/api/inquiry) · `auth.md` 익명 경로 · PRM(`authorization_servers: []`) · Markdown(config+layouts+`functions/_middleware.js`, 산출 2,246개).

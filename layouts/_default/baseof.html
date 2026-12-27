@@ -5,12 +5,13 @@
     <meta name="google-site-verification" content="wZKUnloOK5xVebp-XeyfHzA_mSfkIXY1fg3xq7T2Qzk">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>{{ block "title" . }}{{ with .Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}</title>
-    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}" />
+    {{- $pageDescription := partial "seo/page-description.html" . -}}
+    <meta name="description" content="{{ $pageDescription }}" />
     {{ hugo.Generator }}
     {{- if hugo.IsProduction }}<meta name="robots" content="index, follow" />{{ else }}<meta name="robots" content="noindex, nofollow" />{{ end -}}
     {{- template "_internal/google_analytics.html" . -}}
-    {{- template "_internal/opengraph.html" . -}}
-    {{- template "_internal/twitter_cards.html" . -}}
+    {{- partial "seo/opengraph.html" . -}}
+    {{- partial "seo/twitter-cards.html" . -}}
     {{- template "_internal/schema.html" . -}}
     {{- partial "seo/structured-data.html" . -}}
     {{- partial "seo/hreflang.html" . -}}

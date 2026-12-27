@@ -1,0 +1,37 @@
+{{- /*
+  Resolve a crawlable page description for meta/OG/search.
+  Prefers description_status (archival summary) over frontmatter description,
+  which is often a label placeholder such as "Shot list" / "숏리스트" / "해당없음".
+*/ -}}
+{{- $placeholders := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" "Unknown" "unknown" -}}
+{{- $desc := "" -}}
+{{- with .Params.description_status -}}
+  {{- $v := strings.TrimSpace (replace . "\u00a0" " ") -}}
+  {{- if and $v (not (in $placeholders $v)) -}}
+    {{- $desc = $v -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $desc -}}
+  {{- with .Description -}}
+    {{- $v := strings.TrimSpace . -}}
+    {{- if and $v (not (in $placeholders $v)) -}}
+      {{- $desc = $v -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $desc) (not .IsHome) -}}
+  {{- with .Params.shotlist -}}
+    {{- $v := strings.TrimSpace (plainify .) -}}
+    {{- if and $v (not (in $placeholders $v)) -}}
+      {{- $desc = $v | truncate 200 -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $desc -}}
+  {{- if .IsHome -}}
+    {{- $desc = site.Params.description | default site.Title -}}
+  {{- else -}}
+    {{- $desc = .Title | default (site.Params.description | default site.Title) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $desc -}}
