@@ -1,0 +1,56 @@
+{{- /*
+  Page-level structured data.
+  Replaces Hugo _internal/schema.html, which emitted itemprop=description from
+  the placeholder frontmatter description ("숏리스트"/"Shot list"/"해당없음").
+  Uses the same crawlable description as meta/OG.
+*/ -}}
+{{- if .IsPage -}}
+{{- $desc := partial "seo/page-description.html" . -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- $thumb := "" -}}
+{{- with .Params.media -}}
+  {{- with index . "thumbnail" -}}{{- $thumb = . -}}{{- end -}}
+  {{- if not $thumb -}}
+    {{- with index . "components" -}}
+      {{- with index . 0 -}}{{- $thumb = . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $thumb -}}
+  {{- with .Params.components -}}
+    {{- with index . 0 -}}{{- $thumb = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $mediaType := .Params.media_type | default "" -}}
+{{- $schemaType := "CreativeWork" -}}
+{{- if eq $mediaType "video" -}}{{- $schemaType = "VideoObject" -}}{{- else if eq $mediaType "image" -}}{{- $schemaType = "ImageObject" -}}{{- end -}}
+{{- $item := dict
+  "@context" "https://schema.org"
+  "@type" $schemaType
+  "name" .Title
+  "description" $desc
+  "url" .Permalink
+  "inLanguage" $lang
+-}}
+{{- if $thumb -}}
+  {{- $item = merge $item (dict "thumbnailUrl" ($thumb | absURL)) -}}
+{{- end -}}
+{{- with .Date -}}
+  {{- $item = merge $item (dict "datePublished" (.Format "2006-01-02")) -}}
+  {{- if eq $schemaType "VideoObject" -}}
+    {{- $item = merge $item (dict "uploadDate" (.Format "2006-01-02")) -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Lastmod -}}
+  {{- $item = merge $item (dict "dateModified" (.Format "2006-01-02")) -}}
+{{- end -}}
+{{- $creators := .Params.creators | default slice -}}
+{{- if gt (len $creators) 0 -}}
+  {{- $people := slice -}}
+  {{- range $creators -}}
+    {{- $people = $people | append (dict "@type" "Person" "name" .) -}}
+  {{- end -}}
+  {{- $item = merge $item (dict "creator" $people) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $item | jsonify | safeJS }}</script>
+{{- end -}}

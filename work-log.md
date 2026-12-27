@@ -1,3 +1,16 @@
+## 2026-12-27 KST — GSC 색인 개선 4종 후속 점검·보완 (facwa #10, req-20261227-163353-c8be27)
+
+- **접수**: 소유자 메일로 archivej-vm에서 #10 잔여 항목 후속 점검·처리 지시.
+- **라이브 메타 재검증**: `/items/157/`·`/items/887/` meta·OG·Twitter 설명이 `description_status` 본문으로 정상 출력. 단 **`itemprop=description`에 플레이스홀더(`숏리스트`/`해당없음`) 잔존** 확인 — 원인은 `layouts/_default/baseof.html`의 `_internal/schema.html`(.Description = frontmatter `description` 플레이스홀더).
+- **SEO 잔여 수정**: `_internal/schema.html` 호출 제거 → 신규 `layouts/partials/seo/schema.html`로 페이지 JSON-LD(`VideoObject`/`ImageObject`/`CreativeWork`, name·description·date·creator·thumbnail) 출력. `page-description.html`은 얇은 요약(<50 runes 또는 제목 동일) 시 shotlist 발췌 또는 date·venue·creator·series 메타로 보강(플레이스홀더 값 제외).
+- **검증**: `hugo --minify --panicOnWarning` **EXIT 0** (WARN 0, KO 2258 / EN 2246) · 빌드 산출 meta·search 설명 플레이스홀더 **0건** · `itemprop=description` 플레이스홀더 **0건** · JSON-LD 1,769쪽 · 제목 동일 설명 44건→5건 · 설명 50자 이상 1,774쪽.
+- **sitemap**: `ko/sitemap.xml` 1,127 / `en/sitemap.xml` 1,122 — 아이템 숫자 ID 867건×2 단일 형태 유지(이중 URL 없음). ① URL 통일 현행 유지 판단 재확인.
+- **robots**: 라이브 209행 — Cloudflare Managed(`ai-train=no` + 학습봇 Disallow)와 저장소 `layouts/robots.txt`(`ai-train=yes` + Allow) **정책 상충 지속**. 이 VM에 `CLOUDFLARE_API_TOKEN`/`cf` 인증 없음 → 관리형 robots 차단 해제 불가(소유자 조치).
+- **Cloudflare 봇 설정**: `Python-urllib/3.9` UA **403**, `Googlebot`/`Mozilla` 200 — Free 플랜 WAF Skip 룰 불가, `fight_mode`·`browser_check`·`is_robots_txt_managed` 대시보드 조정은 소유자 판단.
+- **얇은 아이템**: description_status <50 runes 또는 제목 동일 118~123건(ko) → 템플릿에서 shotlist/메타 보강. shotlist 없는 원천 얇은 항목(영문 Big Picture 계열 등)은 원천 아카이브 보강 범위 결정 필요. 메타 description 플레이스홀더 필드(`description: 숏리스트/해당없음` 1,011건)는 저장소 유지하되 SEO 경로에서 미사용.
+- **미해결(이슈 open 유지)**: GSC Pages 리포트 제외 사유 확인(소유자 UI) · 적용 후 재색인 확인(배포 후 1~2주) · CF 봇/robots 정책 조정(소유자) · shotlist 부재 아이템 원천 보강 범위.
+
+---
 ## 2026-12-27 KST — GSC 색인 개선 4종 점검·적용 (facwa #10, req-20261227-151641-16530a)
 
 - **접수**: 소유자 메일로 archivej-vm에서 #10 처리 지시. 과거 코멘트(12-22)의 "local 전용" 지정은 본 메일로 대체됨.

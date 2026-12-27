@@ -2,13 +2,22 @@
   Resolve a crawlable page description for meta/OG/search.
   Prefers description_status (archival summary) over frontmatter description,
   which is often a label placeholder such as "Shot list" / "숏리스트" / "해당없음".
+  Thin summaries (<50 runes or title-only) are blended with a shotlist excerpt,
+  or else composed from archival metadata (date/venue/creator/series).
+  Note: YAML double-quoted shotlist values fold newlines, so extraction is
+  regex-based rather than line-based.
 */ -}}
 {{- $placeholders := slice "해당없음" "Shot list" "숏리스트" "-" "—" "None" "N/A" "n/a" "Unknown" "unknown" -}}
+{{- $title := .Title | default "" -}}
 {{- $desc := "" -}}
+{{- $thin := true -}}
 {{- with .Params.description_status -}}
   {{- $v := strings.TrimSpace (replace . "\u00a0" " ") -}}
   {{- if and $v (not (in $placeholders $v)) -}}
     {{- $desc = $v -}}
+    {{- if and (ge (len (findRE "." $v)) 50) (ne $v $title) -}}
+      {{- $thin = false -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- if not $desc -}}
@@ -16,22 +25,61 @@
     {{- $v := strings.TrimSpace . -}}
     {{- if and $v (not (in $placeholders $v)) -}}
       {{- $desc = $v -}}
+      {{- if ge (len (findRE "." $v)) 50 -}}
+        {{- $thin = false -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- if and (not $desc) (not .IsHome) -}}
-  {{- with .Params.shotlist -}}
-    {{- $v := strings.TrimSpace (plainify .) -}}
-    {{- if and $v (not (in $placeholders $v)) -}}
-      {{- $desc = $v | truncate 200 -}}
+{{- $shotExcerpt := "" -}}
+{{- with .Params.shotlist -}}
+  {{- $shot := strings.TrimSpace (plainify .) -}}
+  {{- $shot = replaceRE `(?s)^\s*\d+\.\s*(숏\s*리스트|Shot list)\s*` "" $shot -}}
+  {{- $shot = replaceRE `(?s)^#+\s*` "" $shot -}}
+  {{- $shot = replaceRE `\s*#\s*` ". " $shot -}}
+  {{- $shot = strings.TrimSpace (replaceRE `\s+` " " $shot) -}}
+  {{- if and $shot (not (in $placeholders $shot)) -}}
+    {{- $shotExcerpt = $shot | truncate 160 -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $thin $desc $shotExcerpt (not .IsHome) -}}
+  {{- $desc = strings.TrimSpace (printf "%s %s" $desc $shotExcerpt) | truncate 220 -}}
+  {{- $thin = false -}}
+{{- end -}}
+{{- if and $thin (not .IsHome) -}}
+  {{- $metaBits := slice -}}
+  {{- with .Date -}}{{- if not .IsZero -}}{{- $metaBits = $metaBits | append (.Format "2006-01-02") -}}{{- end -}}{{- end -}}
+  {{- with .Params.date_range -}}{{- $v := strings.TrimSpace (printf "%s" .) -}}{{- if and $v (not (in $placeholders $v)) -}}{{- $metaBits = $metaBits | append $v -}}{{- end -}}{{- end -}}
+  {{- with .Params.venues -}}
+    {{- $vals := slice -}}
+    {{- range first 3 . -}}{{- $v := strings.TrimSpace (printf "%s" .) -}}{{- if and $v (not (in $placeholders $v)) -}}{{- $vals = $vals | append $v -}}{{- end -}}{{- end -}}
+    {{- if gt (len $vals) 0 -}}{{- $metaBits = $metaBits | append (delimit $vals ", ") -}}{{- end -}}
+  {{- end -}}
+  {{- with .Params.creators -}}
+    {{- $vals := slice -}}
+    {{- range first 3 . -}}{{- $v := strings.TrimSpace (printf "%s" .) -}}{{- if and $v (not (in $placeholders $v)) -}}{{- $vals = $vals | append $v -}}{{- end -}}{{- end -}}
+    {{- if gt (len $vals) 0 -}}{{- $metaBits = $metaBits | append (delimit $vals ", ") -}}{{- end -}}
+  {{- end -}}
+  {{- with .Params.level__rg -}}{{- $v := strings.TrimSpace (printf "%s" .) -}}{{- if and $v (not (in $placeholders $v)) -}}{{- $metaBits = $metaBits | append $v -}}{{- end -}}{{- end -}}
+  {{- with .Params.level__series -}}{{- $v := strings.TrimSpace (printf "%s" .) -}}{{- if and $v (not (in $placeholders $v)) -}}{{- $metaBits = $metaBits | append $v -}}{{- end -}}{{- end -}}
+  {{- with .Params.media_type -}}{{- $v := strings.TrimSpace (printf "%s" .) -}}{{- if and $v (not (in $placeholders $v)) -}}{{- $metaBits = $metaBits | append (printf "%s archive material" $v) -}}{{- end -}}{{- end -}}
+  {{- if gt (len $metaBits) 0 -}}
+    {{- $suffix := delimit $metaBits " · " -}}
+    {{- if $desc -}}
+      {{- $desc = strings.TrimSpace (printf "%s. %s" $desc $suffix) | truncate 220 -}}
+    {{- else -}}
+      {{- $desc = strings.TrimSpace (printf "%s. %s" $title $suffix) | truncate 220 -}}
     {{- end -}}
+    {{- $thin = false -}}
   {{- end -}}
 {{- end -}}
 {{- if not $desc -}}
-  {{- if .IsHome -}}
+  {{- if $shotExcerpt -}}
+    {{- $desc = $shotExcerpt -}}
+  {{- else if .IsHome -}}
     {{- $desc = site.Params.description | default site.Title -}}
   {{- else -}}
-    {{- $desc = .Title | default (site.Params.description | default site.Title) -}}
+    {{- $desc = $title | default (site.Params.description | default site.Title) -}}
   {{- end -}}
 {{- end -}}
 {{- return $desc -}}
