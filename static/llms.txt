@@ -19,7 +19,6 @@ Website: https://facwa.kr
 - [소개](/about): 프로젝트 소개
 - [리서치 가이드](/research-guide): 연구자를 위한 가이드
 - [포스트](/posts): 블로그 및 뉴스
-- [문의](/inquiry): 자료 접수 및 문의
 
 ## Languages
 - Korean (default): /

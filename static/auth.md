@@ -35,7 +35,7 @@ The `agent_auth` block (self-contained — anonymous method only):
 
 ## Step 3 — Authorize
 
-No authorization step. Archive pages and the public inquiry endpoint require no credentials — do not send `Authorization` headers.
+No authorization step. Archive pages require no credentials — do not send `Authorization` headers.
 
 ## Step 4 — Exchange
 

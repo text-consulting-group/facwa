@@ -39,7 +39,6 @@
 - `about.md`, `about.en.md`
 - `browse.md`, `browse.en.md`
 - `search.md`, `search.en.md`
-- `inquiry.md`, `inquiry.en.md`
 - `library.md`, `library.en.md`
 - `promotions.md`, `promotions.en.md`
 - `symposium-210327.md`, `symposium-210327.en.md`

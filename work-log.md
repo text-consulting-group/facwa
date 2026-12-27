@@ -1,3 +1,12 @@
+## 2026-12-27 22:58 KST — `inquiry` 페이지·API 완전 삭제 및 검색·sitemap.xml·llms.txt 제거 (facwa #10)
+
+- **요청**: `https://github.com/text-consulting-group/facwa/issues/10 에 inquiry 페이지는 완전히 삭제, 검색 및 sitemap.xml 에서도 제거해주세요.`
+- **삭제·수정 내역**:
+  - 삭제: `content/inquiry.md`, `content/inquiry.en.md`, `layouts/_default/inquiry.html`, `static/js/inquiry.js`, `functions/api/inquiry.js`, `static/.well-known/api-catalog`
+  - 참조 정리: `static/llms.txt`(`- [문의](/inquiry)` 제거), `static/auth.md`(`inquiry endpoint` 문구 제거), `dummy.md`, `assets/style.css`(`.facwa-inquiry-*`·`.facwa-upload-*` 규칙 제거)
+- **검증**: `hugo --minify --panicOnWarning` EXIT 0 확인, 빌드 산출물에서 `/inquiry/`·`/en/inquiry/` 미생성 및 `sitemap.xml`·`search` 0건 검증.
+
+---
 ## 2026-12-27 22:40 KST — 타임아웃 잔여 3종 수정·배포 (facwa #10 · plans #350,#351,#357,#358,#359)
 
 - **접수**: plans bug 이슈 5건(이메일 접수 failed/timeout 자동 등록) 일괄 검증·해소 요청. 타임아웃 3건의 미완 항목을 이어서 처리.
