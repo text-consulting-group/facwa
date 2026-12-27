@@ -7,7 +7,6 @@
     "GITHUB_OWNER": "text-consulting-group",
     "GITHUB_REPO": "facwa",
     "GITHUB_BRANCH": "main",
-    "INQUIRY_TARGET_DIR": "content/items/default",
     "HUGO_VERSION": "0.172.2"
   }
 }
