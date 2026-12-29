@@ -1,3 +1,10 @@
+## 2026-12-29 KST — summary.md 고객 발송 (facwa #18)
+
+- `summary.md`(기준일 2026-12-29, 완료 12·진행 0·잔여 2)를 Cloudflare Email(`plans/customers/issue-summary-cf/send-summary-cf.py`, `cf email-sending`)로 HTML 발송.
+- 수신: `woonjjang@ictact.kr` · `kangsh@skhu.ac.kr` · `suneulhae@gmail.com` (3인 수신자별 개별 발송 — 전원 성공 EXIT 0) · 발신: `ArchiveJ Summary <summary-archivej@tcgc.uk>` · 제목: `평화월딩영상아카이브 — 진행 요약`(h1 자동).
+- 마지막 수신자 `message_id: <i7HWvL26eJrwpPFdhm9n7YA9aknPr54es2Du@tcgc.uk>` · `queued` · bounces/suppressed 0. 사전 `DRY_RUN=1` 검증. summary.md 발송 상태 줄 '발송 완료'로 갱신.
+- (정정) 최초 close 코멘트의 2번 조건은 assertion 실패로 미반영 상태였음 — 본 커밋으로 summary 발송 줄·work-log 기록 보완.
+
 ## 2026-12-29 KST — summary.md 2026-12-29 갱신 (facwa #17)
 
 - 소유자 지시로 `summary.md` 최신화: 기준일 2026-11-27 → 2026-12-29. TCG-LETTER 연말 인사로 갱신. work-log(12-21~27) 기준 완료 4건 추가 — 검색·색인 품질 정비(description_status·JSON-LD 1,769쪽·canonical·플레이스홀더 제거) · inquiry 페이지·기능 완전 삭제 · AI 친화 발견 체계(외부 스캔 8항목 pass) · 구 주소 별칭 4건 301·데모 페이지(/library/) 정리. 완료 8→12 · 진행 0 · 잔여 1→2(편집 판단 + 소유자 확인 항목: 재색인·GSC 리포트·robots 정책). 발송 상태는 "2026-12-29 갱신분 — 미발송"으로 표기(직전 고객 발송 2026-11-27).

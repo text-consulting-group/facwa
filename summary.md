@@ -3,7 +3,7 @@
 > 기준일: 2026-12-29 KST · 발송대상: woonjjang@ictact.kr, kangsh@skhu.ac.kr, suneulhae@gmail.com
 > 출처: `archivej/facwa/work-log.md`  
 > 사이트: https://facwa.kr  
-> 발송: **2026-12-29 갱신분 — 미발송**
+> 발송: **고객 발송 완료 (2026-12-29)** — Cloudflare Email (`ArchiveJ Summary <summary-archivej@tcgc.uk>`) · 수신 3인(woonjjang@ictact.kr · kangsh@skhu.ac.kr · suneulhae@gmail.com)
 
 
 ## TCG-LETTER
