@@ -1,3 +1,7 @@
+## 2026-12-29 KST — summary.md 2026-12-29 갱신 (facwa #17)
+
+- 소유자 지시로 `summary.md` 최신화: 기준일 2026-11-27 → 2026-12-29. TCG-LETTER 연말 인사로 갱신. work-log(12-21~27) 기준 완료 4건 추가 — 검색·색인 품질 정비(description_status·JSON-LD 1,769쪽·canonical·플레이스홀더 제거) · inquiry 페이지·기능 완전 삭제 · AI 친화 발견 체계(외부 스캔 8항목 pass) · 구 주소 별칭 4건 301·데모 페이지(/library/) 정리. 완료 8→12 · 진행 0 · 잔여 1→2(편집 판단 + 소유자 확인 항목: 재색인·GSC 리포트·robots 정책). 발송 상태는 "2026-12-29 갱신분 — 미발송"으로 표기(직전 고객 발송 2026-11-27).
+
 ## 2026-12-27 22:58 KST — `inquiry` 페이지·API 완전 삭제 및 검색·sitemap.xml·llms.txt 제거 (facwa #10)
 
 - **요청**: `https://github.com/text-consulting-group/facwa/issues/10 에 inquiry 페이지는 완전히 삭제, 검색 및 sitemap.xml 에서도 제거해주세요.`
